@@ -1,0 +1,58 @@
+
+
+.tmdb-gradient {
+  background: #90cea1;
+  background: linear-gradient(
+    90deg,
+    rgba(144, 206, 161, 1) 0%,
+    rgba(1, 180, 228, 1) 49%
+  );
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+
+  font-weight: 900;
+}
+
+.hero {
+  width: 100%;
+  background: #90cea1;
+  background: linear-gradient(
+    110deg,
+    rgba(1, 180, 228, 1) 0%,
+    rgba(13, 37, 63, 1) 70%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  padding: 2rem;
+}
+.hero h2,h3{
+  color: white;
+}
+
+
+footer{
+  background: #90cea1;
+  background: linear-gradient(
+    110deg,
+    rgba(1, 180, 228, 1) 0%,
+    rgba(13, 37, 63, 1) 70%
+  );
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  img{
+    width: 104px;
+    height: auto;
+  }
+  .container{
+    display: flex;
+    justify-content: space-between;
+    gap: 2rem;
+    color: white;
+    font-size: small;
+  }
+}

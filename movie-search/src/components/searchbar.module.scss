@@ -1,0 +1,35 @@
+.searchBar {
+    padding: .3rem .5rem;
+    margin-top: 2rem;
+    display: flex;
+    gap: .2rem;
+    background-color: var.$searchBar-bg-color;
+    border-radius: calc(var.$input-text-border-radius/2);
+
+    input[type="search"] {
+        width: 100%;
+        background: none;
+        border: none;
+
+        &:focus {
+            outline: 1px dashed var.$input-accent;
+        }
+    }
+    &:hover{
+        input[type="search"]{
+            background-color: var.$searchBar-bg-color-hover;
+        }
+    }
+    button{
+        appearance: none;
+        background: none;
+        border: none;
+        color: var(--accent);
+        &:hover{
+            color: gray;
+        }
+    }
+    .icon{
+        color: var.$btn-icon-primary-color;
+    }
+}

@@ -1,0 +1,40 @@
+$poster-width: 154px;
+
+.movieCard {
+    width: $poster-width;
+    height: fit-content;
+    max-height: calc($poster-width*2);
+    box-shadow: 0 30px 60px -12px rgba(15, 10, 30, 0.5),
+        0 18px 36px -18px rgba(0, 0, 0, 0.7);
+    border-radius: 8px;
+    overflow: hidden;
+
+    /*background-color: var(--bg);*/
+    img {
+        width: $poster-width;
+        height: calc($poster-width*1.5);
+    }
+
+    .content {
+        padding: .2rem 0.5rem;
+    }
+
+    span {
+        font-size: large;
+        font-weight: bolder;
+    }
+
+    a {
+        font-size: small;
+    }
+}
+
+
+/*
+    <div className={styles.movieCard} onClick={() => selectMovie(movie)}>
+      <img src={posterPath} alt={movie.title} />
+      <h3>{movie.title}</h3>
+      <p>Release: {movie.release_date || 'N/A'}</p>
+    </div>
+
+*/

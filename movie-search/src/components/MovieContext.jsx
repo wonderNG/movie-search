@@ -1,4 +1,7 @@
-import React, { createContext, useState, useContext } from 'react';
+import React, { createContext, useState, useContext } from "react";
+const TMDB_READ_TOKEN =
+  import.meta.env?.VITE_TMDB_READ_TOKEN ||
+  process.env.REACT_APP_TMDB_READ_TOKEN;
 
 const MovieContext = createContext();
 
@@ -24,7 +27,13 @@ export const MovieProvider = ({ children }) => {
 
     try {
       const response = await fetch(
-        `https://api.themoviedb.org/3/search/movie?api_key=${TMDB_API_KEY}&query=${encodeURIComponent(searchQuery)}`
+        `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(searchQuery)}`,
+        {
+          headers: {
+            accept: "application/json",
+            Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+          },
+        },
       );
       const data = await response.json();
       if (data.results) {
@@ -39,8 +48,34 @@ export const MovieProvider = ({ children }) => {
     }
   };
 
-  const selectMovie = (movie) => {
-    setSelectedMovie(movie);
+  const selectMovie = async (movie) => {
+    if (!movie) {
+      setSelectedMovie(null);
+      return;
+    }
+
+    try {
+      const response = await fetch(
+        `https://themoviedb.org{movie.id}?api_key=${TMDB_API_KEY}`,
+        {
+          headers: {
+            accept: "application/json",
+            Authorization: `Bearer ${TMDB_READ_TOKEN}`,
+          },
+        }
+      );
+      
+      if (!response.ok) {
+        throw new Error("Impossible de récupérer les détails du film.");
+      }
+
+      const detailedMovie = await response.json();
+      setSelectedMovie(detailedMovie); 
+    } catch (err) {
+      console.error("Erreur API corrigée : ", err);
+      // Mode secours : On utilise l'objet simplifié de la liste si la requête échoue
+      setSelectedMovie(movie);
+    }
   };
 
   return (
